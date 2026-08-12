@@ -1,0 +1,33 @@
+{
+  "input": {
+    "rows": 3028417,
+    "unique_tokens": 3028417,
+    "positives": 15927
+  },
+  "output": {
+    "rows": 3028417,
+    "unique_tokens": 3028417,
+    "positives": 15927,
+    "known_rows": 372582,
+    "known_positives": 11827,
+    "min_time": 1773305601,
+    "max_time": 1782863999
+  },
+  "events": {
+    "indexed_buys": 15927,
+    "unique_tokens": 15927,
+    "unique_deployers": 4095,
+    "closed_outcomes": 15924,
+    "first_buy_cost_usd_matched": 15927,
+    "first_buy_sol_quote_matched": 15519
+  },
+  "causal_audit": {
+    "buy_history_at_or_after_decision": 0,
+    "outcome_history_at_or_after_decision": 0,
+    "invalid_nested_windows": 0,
+    "same_second_policy": "excluded when full-universe transaction order is unavailable",
+    "buy_availability": "recorded target buy time",
+    "buy_value_provenance": "only the matched first-buy transaction; later add-on buys are excluded",
+    "outcome_availability": "recorded close time, never deployment time"
+  }
+}

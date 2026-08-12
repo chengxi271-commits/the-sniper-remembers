@@ -1,0 +1,85 @@
+{
+  "bundle_pair_status_counts": {
+    "both_mapped_no_shared_bundle": 482,
+    "buy_only_mapped": 163,
+    "deploy_only_mapped": 1760,
+    "neither_mapped": 1790,
+    "same_bundle": 0
+  },
+  "bundle_pair_status_shares": {
+    "both_mapped_no_shared_bundle": 0.11489868891537544,
+    "buy_only_mapped": 0.03885578069129916,
+    "deploy_only_mapped": 0.4195470798569726,
+    "neither_mapped": 0.4266984505363528,
+    "same_bundle": 0.0
+  },
+  "bundle_status_by_transaction_position": {
+    "both_mapped_no_shared_bundle": {
+      "later_same_slot": 461,
+      "later_slot": 21
+    },
+    "buy_only_mapped": {
+      "later_same_slot": 150,
+      "later_slot": 13
+    },
+    "deploy_only_mapped": {
+      "later_same_slot": 1508,
+      "later_slot": 252
+    },
+    "neither_mapped": {
+      "later_same_slot": 1490,
+      "later_slot": 299,
+      "same_transaction": 1
+    }
+  },
+  "entries": 4195,
+  "entry_alignment": {
+    "entries": 4195,
+    "missing_hashes": 0,
+    "negative_order": 0,
+    "unique_deploy_txs": 4195,
+    "unique_tokens": 4195
+  },
+  "mapping_coverage": {
+    "both_mapped": 482,
+    "buy_mapped": 645,
+    "buy_mapping_slot_mismatches": 0,
+    "buy_multi_bundle": 0,
+    "deploy_mapped": 2242,
+    "deploy_mapping_slot_mismatches": 0,
+    "deploy_multi_bundle": 64,
+    "exactly_one_mapped": 1923,
+    "neither_mapped": 1790,
+    "pair_multi_shared_bundle": 0
+  },
+  "per_entry_output": "artifacts/part1/jito_position_per_entry.parquet",
+  "same_bundle_detail": {
+    "entries": 0,
+    "later_same_slot": 0,
+    "later_slot": 0,
+    "max_bundle_index_gap": null,
+    "median_block_transaction_gap": null,
+    "median_bundle_index_gap": null,
+    "min_bundle_index_gap": null,
+    "next_transaction": 0,
+    "same_transaction": 0
+  },
+  "semantics": {
+    "both_mapped_no_shared_bundle": "both hashes are mapped but their bundle_id sets have no intersection",
+    "neither_mapped": "neither hash appears in the supplied mapping; this is missing mapping evidence, not proof of non-bundled/private execution",
+    "only_one_mapped": "exactly one hash is present; retained as deploy-only or buy-only in the detailed table",
+    "position": "next_transaction/later use exact full-block transaction indexes; same-bundle is established only by a shared bundle_id",
+    "same_bundle": "both hashes occur under the same bundle_id in the supplied June Jito mapping"
+  },
+  "source_scope": "jito_bundle_transactions.parquet covers normalized Jito bundles in June blocks containing pump.fun deployments; absence is not a universal non-bundle label",
+  "time_window": {
+    "end_exclusive_unix": 1782864000,
+    "start_unix": 1780272000
+  },
+  "transaction_position_counts": {
+    "later_same_slot": 3609,
+    "later_slot": 585,
+    "next_transaction": 0,
+    "same_transaction": 1
+  }
+}

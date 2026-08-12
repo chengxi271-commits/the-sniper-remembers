@@ -1,0 +1,903 @@
+{
+  "scope": "positive class only; bounded metadata and first-three-row samples",
+  "files": {
+    "deployment_index": {
+      "path": "data\\core\\bought_deploy_txs_index.parquet",
+      "bytes": 1947279,
+      "rows": 15927,
+      "row_groups": 1,
+      "columns": 7,
+      "schema": [
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "line_number",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "blockTime",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "blockSlot",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "token_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tx_signer",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "creator_address",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "sample": [
+        {
+          "tx_hash": "5Y5KscX5NQfPSxkuCFmSPBKffxpykdd2eEvPL9Cbq5QLUYmtJxVgQZb7bwrDEMF7WBaNVG4Sh6n8jNxMzNWej3TQ",
+          "line_number": 1,
+          "blockTime": 1773305601,
+          "blockSlot": 405882106,
+          "token_address": "4NVmLnseYzgVmjy4cwKYUWxW3Hhgo4FYYpTDPQM1pump",
+          "tx_signer": "3s38t4Mn4Tdn4NEQ8T68XRKugjwwJzHnb4QHFopwQttj",
+          "creator_address": null
+        },
+        {
+          "tx_hash": "265AtFgwyHneFxVPCCnB3eMdjsyWYkyto1UvzFc4FLJRsrb5BY5J4xg73hhWCDfaBZaTupFejP5wNJhAxqt92AHX",
+          "line_number": 2,
+          "blockTime": 1773307861,
+          "blockSlot": 405887913,
+          "token_address": "7CbvCmSXiK28aCR1o2FVrrcPpYdQBpqmZAEfMBpcpump",
+          "tx_signer": "DVRk9cTvWJFVPwvQGsW8bZBqSebT2qvjx7kPDSmGzspw",
+          "creator_address": null
+        },
+        {
+          "tx_hash": "tXXGqLsXtCAASxKBN74U1so5JWu3uEsmfdrquScGTYBbDnL8PKxzeYqAwZAu4pRTo6J4yKyZ3874ovQMaTQjCXu",
+          "line_number": 3,
+          "blockTime": 1773308289,
+          "blockSlot": 405889016,
+          "token_address": "Avv5byrjQdgvWeFGvfFtQ7xQfd9WSb3sWXpoRFWmpump",
+          "tx_signer": "14gFU9mUJHfh7NMQJTis8QT99Cey3gAFWeiZ2MXgAvJY",
+          "creator_address": null
+        }
+      ]
+    },
+    "deployer_activity": {
+      "path": "data\\core\\bought_deployers_activity.parquet",
+      "bytes": 656959815,
+      "rows": 4912125,
+      "row_groups": 309,
+      "columns": 32,
+      "schema": [
+        {
+          "name": "wallet",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "chain",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "launchpad",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "launchpad_platform",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_open_or_close",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "from_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "to_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_symbol",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_logo",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_total_supply",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_amount",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_amount",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_token_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_symbol",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_logo",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_decimals",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "cost_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "buy_cost_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "gas_native",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "gas_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dex_native",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dex_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "priority_fee",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tip_fee",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "sample": [
+        {
+          "wallet": "1YvdRjWG16vn1nttq5AsR6XPntxj9WjBaKvZZupwcEN",
+          "chain": "sol",
+          "timestamp": 1781486011,
+          "event_type": "buy",
+          "tx_hash": "NioeJcyFafaBk4KfTgA1iwrK92MkJEbnuEHo6bqmRLFWyfMJxDcCQ67VoeAPjEhCiWJu6TjWaPTVJDrkHAErppm",
+          "launchpad": "pump",
+          "launchpad_platform": "Pump.fun",
+          "is_open_or_close": 1,
+          "from_address": "",
+          "to_address": "",
+          "token_address": "6zxQtBoFpVHmkhHyE4ubevWApjyuaizRbWEm3Vqppump",
+          "token_symbol": "SOLvived"
+        },
+        {
+          "wallet": "1YvdRjWG16vn1nttq5AsR6XPntxj9WjBaKvZZupwcEN",
+          "chain": "sol",
+          "timestamp": 1781485902,
+          "event_type": "sell",
+          "tx_hash": "5zt9yQ8MAnkLZuWDAwscUNApQpaAqwmYDe3nb6epNj9fcmyUg1ueFn9yMTLN7c6pDTAADrUYpQZAoPrUkc7zC5vs",
+          "launchpad": "pump",
+          "launchpad_platform": "Pump.fun",
+          "is_open_or_close": 1,
+          "from_address": "",
+          "to_address": "",
+          "token_address": "6zxQtBoFpVHmkhHyE4ubevWApjyuaizRbWEm3Vqppump",
+          "token_symbol": "SOLvived"
+        },
+        {
+          "wallet": "1YvdRjWG16vn1nttq5AsR6XPntxj9WjBaKvZZupwcEN",
+          "chain": "sol",
+          "timestamp": 1781485900,
+          "event_type": "buy",
+          "tx_hash": "4924pB36njcWEcCcZpbShtoTSAXDxibVYPGioBYs3QK6Sv3ubYqo5SN7sYNCa2nBbGRasmzpqiqr5M5ENecxegWY",
+          "launchpad": "pump",
+          "launchpad_platform": "Pump.fun",
+          "is_open_or_close": 1,
+          "from_address": "",
+          "to_address": "",
+          "token_address": "6zxQtBoFpVHmkhHyE4ubevWApjyuaizRbWEm3Vqppump",
+          "token_symbol": "SOLvived"
+        }
+      ]
+    },
+    "deployment_transactions": {
+      "path": "data\\core\\bought_deploy_txs.jsonl.gz",
+      "bytes": 50815788,
+      "format": "gzip-compressed JSON Lines",
+      "sampled_rows": 3,
+      "top_level_keys_in_sample": [
+        "blockTime",
+        "meta",
+        "slot",
+        "transaction",
+        "transactionIndex",
+        "version"
+      ],
+      "sample": [
+        {
+          "blockTime": 1773305601,
+          "meta": {
+            "computeUnitsConsumed": 193142,
+            "costUnits": 202080,
+            "err": null,
+            "fee": 10000,
+            "innerInstructions": [
+              "<dict>",
+              "<dict>",
+              "<dict>"
+            ],
+            "logMessages": [
+              "<str>",
+              "<str>",
+              "<str>"
+            ],
+            "postBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "postTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "preBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "preTokenBalances": [],
+            "rewards": [],
+            "status": {
+              "Ok": "<NoneType>"
+            }
+          },
+          "slot": 405882106,
+          "transaction": {
+            "message": {
+              "accountKeys": "<list>",
+              "addressTableLookups": "<list>",
+              "instructions": "<list>",
+              "recentBlockhash": "<str>"
+            },
+            "signatures": [
+              "<str>",
+              "<str>"
+            ]
+          },
+          "transactionIndex": 1183,
+          "version": 0
+        },
+        {
+          "blockTime": 1773307861,
+          "meta": {
+            "computeUnitsConsumed": 222655,
+            "costUnits": 232197,
+            "err": null,
+            "fee": 10000,
+            "innerInstructions": [
+              "<dict>",
+              "<dict>",
+              "<dict>"
+            ],
+            "logMessages": [
+              "<str>",
+              "<str>",
+              "<str>"
+            ],
+            "postBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "postTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "preBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "preTokenBalances": [],
+            "rewards": [],
+            "status": {
+              "Ok": "<NoneType>"
+            }
+          },
+          "slot": 405887913,
+          "transaction": {
+            "message": {
+              "accountKeys": "<list>",
+              "addressTableLookups": "<list>",
+              "instructions": "<list>",
+              "recentBlockhash": "<str>"
+            },
+            "signatures": [
+              "<str>",
+              "<str>"
+            ]
+          },
+          "transactionIndex": 1091,
+          "version": 0
+        },
+        {
+          "blockTime": 1773308289,
+          "meta": {
+            "computeUnitsConsumed": 199860,
+            "costUnits": 208201,
+            "err": null,
+            "fee": 143240,
+            "innerInstructions": [
+              "<dict>",
+              "<dict>",
+              "<dict>"
+            ],
+            "logMessages": [
+              "<str>",
+              "<str>",
+              "<str>"
+            ],
+            "postBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "postTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "preBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "preTokenBalances": [],
+            "rewards": [],
+            "status": {
+              "Ok": "<NoneType>"
+            }
+          },
+          "slot": 405889016,
+          "transaction": {
+            "message": {
+              "accountKeys": "<list>",
+              "addressTableLookups": "<list>",
+              "instructions": "<list>",
+              "recentBlockhash": "<str>"
+            },
+            "signatures": [
+              "<str>",
+              "<str>"
+            ]
+          },
+          "transactionIndex": 850,
+          "version": 0
+        }
+      ]
+    },
+    "target_wallet_activity": {
+      "path": "data\\wallet\\5brv79e_activity.parquet",
+      "bytes": 12535961,
+      "rows": 87007,
+      "row_groups": 1,
+      "columns": 32,
+      "schema": [
+        {
+          "name": "wallet",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "chain",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "timestamp",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "event_type",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "launchpad",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "launchpad_platform",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "is_open_or_close",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "from_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "to_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_symbol",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_logo",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_total_supply",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "token_amount",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_amount",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_token_address",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_symbol",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_name",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_logo",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "quote_token_decimals",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "price",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "price_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "cost_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "buy_cost_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "gas_native",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "gas_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dex_native",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "dex_usd",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "priority_fee",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "tip_fee",
+          "type": "string",
+          "nullable": true
+        }
+      ],
+      "sample": [
+        {
+          "wallet": "5brv79eFZ2rGprXNvqgVJBkBptkkw8GJX1XydJyZLyAr",
+          "chain": "sol",
+          "timestamp": 1782862165,
+          "event_type": "sell",
+          "tx_hash": "4Ue8BRB2aFrGPgWcrDFbH3a2y9wjwbgAY5FqaZrNy3RRw9A6sgTCsNaBXw6ZyzvZ9g6KzmxCSafPCE4ZXsxivcBc",
+          "launchpad": "pump",
+          "launchpad_platform": "Pump.fun",
+          "is_open_or_close": 1,
+          "from_address": "",
+          "to_address": "",
+          "token_address": "Eb4CroorRSVeV44oB8NtJsvymBT2v5N8iCa4sksMpump",
+          "token_symbol": "goon"
+        },
+        {
+          "wallet": "5brv79eFZ2rGprXNvqgVJBkBptkkw8GJX1XydJyZLyAr",
+          "chain": "sol",
+          "timestamp": 1782862163,
+          "event_type": "sell",
+          "tx_hash": "4kiEiaDcU9KksHiD8jqFv119bDimPPzXkDQr6ZEchWovWbjfRd2WbrCsmaErxZdeJpbAm5i2gh7DkEjyxNkorCnU",
+          "launchpad": "pump",
+          "launchpad_platform": "Pump.fun",
+          "is_open_or_close": 0,
+          "from_address": "",
+          "to_address": "",
+          "token_address": "Eb4CroorRSVeV44oB8NtJsvymBT2v5N8iCa4sksMpump",
+          "token_symbol": "goon"
+        },
+        {
+          "wallet": "5brv79eFZ2rGprXNvqgVJBkBptkkw8GJX1XydJyZLyAr",
+          "chain": "sol",
+          "timestamp": 1782862162,
+          "event_type": "buy",
+          "tx_hash": "34aXzqn7G3WXKc9jzbwWk7uSV1TuNavMBJSHAWMu317L2PpLPdYVSUNK76yc2eA8YBvkrWUH1zq8wGPii72XFDHE",
+          "launchpad": "pump",
+          "launchpad_platform": "Pump.fun",
+          "is_open_or_close": 1,
+          "from_address": "",
+          "to_address": "",
+          "token_address": "Eb4CroorRSVeV44oB8NtJsvymBT2v5N8iCa4sksMpump",
+          "token_symbol": "goon"
+        }
+      ]
+    },
+    "target_wallet_transaction_index": {
+      "path": "data\\wallet\\5brv79e_activity_txs_index.parquet",
+      "bytes": 6766577,
+      "rows": 87006,
+      "row_groups": 1,
+      "columns": 4,
+      "schema": [
+        {
+          "name": "tx_hash",
+          "type": "string",
+          "nullable": true
+        },
+        {
+          "name": "line_number",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "blockTime",
+          "type": "int64",
+          "nullable": true
+        },
+        {
+          "name": "blockSlot",
+          "type": "int64",
+          "nullable": true
+        }
+      ],
+      "sample": [
+        {
+          "tx_hash": "kLCq1tMN8y9qDhnFXK7NDS1XzekMPoRiyXN21pw7GBesya2T1G4gy2DApmPAdPknF283fWV5FrEvMqk3ci5s3iA",
+          "line_number": 1,
+          "blockTime": 1773305663,
+          "blockSlot": 405882264
+        },
+        {
+          "tx_hash": "2tNDQFBnw4xLFdn8R3WJfMNfgrpwL5syLemqgw7DnBwCEwWLsfZZdEopKe4mdF3tFzcNyEuBggteLsvYLtvuUGPK",
+          "line_number": 2,
+          "blockTime": 1773307913,
+          "blockSlot": 405888048
+        },
+        {
+          "tx_hash": "5yYZhA5SCiMyY7NvJnPzXRNqZd3Je6yTatchCtG17buvTNUieq38KAGQJtnFzbSWT1V3FPb5p4cec3a5WG2YYTWn",
+          "line_number": 3,
+          "blockTime": 1773307915,
+          "blockSlot": 405888054
+        }
+      ]
+    },
+    "target_wallet_transactions": {
+      "path": "data\\wallet\\5brv79e_activity_txs.jsonl.gz",
+      "bytes": 91781848,
+      "format": "gzip-compressed JSON Lines",
+      "sampled_rows": 3,
+      "top_level_keys_in_sample": [
+        "blockTime",
+        "meta",
+        "slot",
+        "transaction",
+        "transactionIndex",
+        "version"
+      ],
+      "sample": [
+        {
+          "blockTime": 1773305663,
+          "meta": {
+            "computeUnitsConsumed": 147315,
+            "costUnits": 155154,
+            "err": null,
+            "fee": 190902,
+            "innerInstructions": [
+              "<dict>",
+              "<dict>",
+              "<dict>"
+            ],
+            "logMessages": [
+              "<str>",
+              "<str>",
+              "<str>"
+            ],
+            "postBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "postTokenBalances": [
+              "<dict>",
+              "<dict>",
+              "<dict>"
+            ],
+            "preBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "preTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "rewards": [],
+            "status": {
+              "Ok": "<NoneType>"
+            }
+          },
+          "slot": 405882264,
+          "transaction": {
+            "message": {
+              "accountKeys": "<list>",
+              "addressTableLookups": "<list>",
+              "instructions": "<list>",
+              "recentBlockhash": "<str>"
+            },
+            "signatures": [
+              "<str>"
+            ]
+          },
+          "transactionIndex": 1316,
+          "version": 0
+        },
+        {
+          "blockTime": 1773307913,
+          "meta": {
+            "computeUnitsConsumed": 86228,
+            "costUnits": 93038,
+            "err": null,
+            "fee": 5000,
+            "innerInstructions": [
+              "<dict>"
+            ],
+            "logMessages": [
+              "<str>",
+              "<str>",
+              "<str>"
+            ],
+            "postBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "postTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "preBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "preTokenBalances": [
+              "<dict>"
+            ],
+            "rewards": [],
+            "status": {
+              "Ok": "<NoneType>"
+            }
+          },
+          "slot": 405888048,
+          "transaction": {
+            "message": {
+              "accountKeys": "<list>",
+              "instructions": "<list>",
+              "recentBlockhash": "<str>"
+            },
+            "signatures": [
+              "<str>"
+            ]
+          },
+          "transactionIndex": 56,
+          "version": "legacy"
+        },
+        {
+          "blockTime": 1773307915,
+          "meta": {
+            "computeUnitsConsumed": 73014,
+            "costUnits": 79184,
+            "err": null,
+            "fee": 2005000,
+            "innerInstructions": [
+              "<dict>"
+            ],
+            "logMessages": [
+              "<str>",
+              "<str>",
+              "<str>"
+            ],
+            "postBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "postTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "preBalances": [
+              "<int>",
+              "<int>",
+              "<int>"
+            ],
+            "preTokenBalances": [
+              "<dict>",
+              "<dict>"
+            ],
+            "rewards": [],
+            "status": {
+              "Ok": "<NoneType>"
+            }
+          },
+          "slot": 405888054,
+          "transaction": {
+            "message": {
+              "accountKeys": "<list>",
+              "instructions": "<list>",
+              "recentBlockhash": "<str>"
+            },
+            "signatures": [
+              "<str>"
+            ]
+          },
+          "transactionIndex": 838,
+          "version": "legacy"
+        }
+      ]
+    }
+  }
+}

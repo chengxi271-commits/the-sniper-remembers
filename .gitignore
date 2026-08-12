@@ -1,0 +1,13 @@
+# Local dependencies and competition data
+.tools/
+.cache/
+.venv/
+data/
+external/
+metadata/
+kaggle_logs/
+kaggle_publish/
+
+# Python caches
+__pycache__/
+*.py[cod]

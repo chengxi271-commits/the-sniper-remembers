@@ -1,0 +1,249 @@
+{
+  "protocol": {
+    "candidate_train": [
+      1773305601,
+      1777593600
+    ],
+    "may_validation": [
+      1777593600,
+      1780272000
+    ],
+    "june_frozen_test": [
+      1780272000,
+      1782864000
+    ],
+    "training_negative_sampling_rate": 0.05,
+    "evaluation_negative_sampling_rate": 1.0,
+    "candidate_selection": "maximum complete-May PR-AUC; no June input",
+    "primary_operating_point": "top-K using prior month's observed positive count",
+    "same_second_target_history": "excluded",
+    "outcome_availability": "only after observed close_time",
+    "buy_value_provenance": "matched first-buy transaction only; later add-on buys excluded"
+  },
+  "rows": {
+    "train_sample": 70572,
+    "train_sample_positives": 6655,
+    "may_complete": 890846,
+    "may_positives": 5077,
+    "refit_sample": 119899,
+    "refit_sample_positives": 11732,
+    "june_complete": 852083,
+    "june_positives": 4195
+  },
+  "candidate_results_may": [
+    {
+      "name": "memory_hgb_stable",
+      "feature_set": "selection_memory",
+      "pr_auc": 0.3442954027510402,
+      "best_f1_operating_point": {
+        "rows": 890846,
+        "positives": 5077,
+        "base_rate": 0.005699077057089553,
+        "pr_auc": 0.3442954027510402,
+        "threshold": 0.9630069923919211,
+        "selected": 8569,
+        "true_positives": 3066,
+        "precision": 0.3578013770568328,
+        "recall": 0.6038999409099862,
+        "f1": 0.44936245053495527
+      },
+      "top_positive_budget": {
+        "selected": 5077,
+        "true_positives": 2081,
+        "precision": 0.40988772897380343,
+        "recall": 0.40988772897380343,
+        "f1": 0.40988772897380343
+      }
+    },
+    {
+      "name": "memory_hgb_capacity",
+      "feature_set": "selection_memory",
+      "pr_auc": 0.34547872373396477,
+      "best_f1_operating_point": {
+        "rows": 890846,
+        "positives": 5077,
+        "base_rate": 0.005699077057089553,
+        "pr_auc": 0.34547872373396477,
+        "threshold": 0.9646214362467902,
+        "selected": 8631,
+        "true_positives": 3196,
+        "precision": 0.370293129417217,
+        "recall": 0.6295056135513099,
+        "f1": 0.46629705281587397
+      },
+      "top_positive_budget": {
+        "selected": 5077,
+        "true_positives": 2185,
+        "precision": 0.4303722670868623,
+        "recall": 0.4303722670868623,
+        "f1": 0.4303722670868623
+      }
+    },
+    {
+      "name": "outcome_hgb_stable",
+      "feature_set": "selection_plus_past_closed_outcomes",
+      "pr_auc": 0.3535017514889928,
+      "best_f1_operating_point": {
+        "rows": 890846,
+        "positives": 5077,
+        "base_rate": 0.005699077057089553,
+        "pr_auc": 0.3535017514889928,
+        "threshold": 0.9711037530853811,
+        "selected": 7965,
+        "true_positives": 3050,
+        "precision": 0.38292529817953547,
+        "recall": 0.6007484735079771,
+        "f1": 0.46771967489648825
+      },
+      "top_positive_budget": {
+        "selected": 5077,
+        "true_positives": 2182,
+        "precision": 0.4297813669489856,
+        "recall": 0.4297813669489856,
+        "f1": 0.4297813669489856
+      }
+    }
+  ],
+  "selected_candidate": "outcome_hgb_stable",
+  "selected_may_segments_top_k": {
+    "known_deployer": {
+      "rows": 122051,
+      "positives": 4182,
+      "base_rate": 0.034264364896641565,
+      "pr_auc": 0.4174979757637403,
+      "selected": 5077,
+      "true_positives": 2182,
+      "precision": 0.4297813669489856,
+      "recall": 0.5217599234815877,
+      "f1": 0.47132519710551896
+    },
+    "unseen_deployer": {
+      "rows": 768795,
+      "positives": 895,
+      "base_rate": 0.001164159496354685,
+      "pr_auc": 0.00920472603976425,
+      "selected": 0,
+      "true_positives": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "june_frozen": {
+    "pr_auc": 0.205624342612194,
+    "top_may_positive_budget": {
+      "selected": 5077,
+      "true_positives": 1541,
+      "precision": 0.3035257041559976,
+      "recall": 0.367342073897497,
+      "f1": 0.3323986194995686
+    },
+    "top_test_positive_count_diagnostic": {
+      "note": "Ranking diagnostic only; test positive count is not an operational input.",
+      "selected": 4195,
+      "true_positives": 1340,
+      "precision": 0.31942789034564956,
+      "recall": 0.31942789034564956,
+      "f1": 0.31942789034564956
+    },
+    "fixed_public_reference_budget": {
+      "budget": 7330,
+      "note": "Like-for-like comparison budget declared from the public frontier, not selected on June.",
+      "selected": 7330,
+      "true_positives": 1948,
+      "precision": 0.26575716234652114,
+      "recall": 0.46436233611442196,
+      "f1": 0.33804772234273317
+    },
+    "segments_top_k": {
+      "known_deployer": {
+        "rows": 108709,
+        "positives": 2781,
+        "base_rate": 0.02558205852321335,
+        "pr_auc": 0.29052157919115074,
+        "selected": 5077,
+        "true_positives": 1541,
+        "precision": 0.3035257041559976,
+        "recall": 0.5541172240201366,
+        "f1": 0.39221175871723085
+      },
+      "unseen_deployer": {
+        "rows": 743374,
+        "positives": 1414,
+        "base_rate": 0.001902138089306325,
+        "pr_auc": 0.011847106782748973,
+        "selected": 0,
+        "true_positives": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "weekly_top_k": [
+      {
+        "week": "2026-W22",
+        "rows": 164759,
+        "positives": 978,
+        "pr_auc": 0.2205018967190367,
+        "selected": 1328,
+        "true_positives": 392,
+        "precision": 0.29518072289156627,
+        "recall": 0.40081799591002043,
+        "f1": 0.33998265394622723
+      },
+      {
+        "week": "2026-W23",
+        "rows": 201432,
+        "positives": 1019,
+        "pr_auc": 0.23242201107551105,
+        "selected": 1168,
+        "true_positives": 391,
+        "precision": 0.3347602739726027,
+        "recall": 0.3837095191364082,
+        "f1": 0.3575674439871971
+      },
+      {
+        "week": "2026-W24",
+        "rows": 202620,
+        "positives": 815,
+        "pr_auc": 0.19494690641871065,
+        "selected": 933,
+        "true_positives": 284,
+        "precision": 0.30439442658092175,
+        "recall": 0.34846625766871164,
+        "f1": 0.32494279176201374
+      },
+      {
+        "week": "2026-W25",
+        "rows": 189372,
+        "positives": 837,
+        "pr_auc": 0.20456783489833327,
+        "selected": 1021,
+        "true_positives": 314,
+        "precision": 0.30754162585700295,
+        "recall": 0.3751493428912784,
+        "f1": 0.3379978471474704
+      },
+      {
+        "week": "2026-W26",
+        "rows": 93900,
+        "positives": 546,
+        "pr_auc": 0.16125001236400263,
+        "selected": 627,
+        "true_positives": 160,
+        "precision": 0.2551834130781499,
+        "recall": 0.29304029304029305,
+        "f1": 0.2728047740835465
+      }
+    ],
+    "pre_refit_may_threshold_transfer": {
+      "pr_auc": 0.1966967647283132,
+      "may_threshold": 0.9711037530853811,
+      "selected": 6400,
+      "true_positives": 1751,
+      "precision": 0.27359375,
+      "recall": 0.41740166865315853,
+      "f1": 0.330533270410571
+    }
+  }
+}

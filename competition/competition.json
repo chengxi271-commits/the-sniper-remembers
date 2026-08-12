@@ -1,0 +1,21 @@
+{
+  "competitions": [
+    {
+      "id": 156729,
+      "ref": "https://www.kaggle.com/competitions/solana-sniper-bot-reverse-engineering",
+      "title": "Solana Sniper Bot Reverse-Engineering",
+      "url": "https://www.kaggle.com/competitions/solana-sniper-bot-reverse-engineering",
+      "description": "Using a full dataset of the bot's trades and the deployment history behind them, reverse-engineer the bot's token-selection logic and build",
+      "category": "Community",
+      "reward": "1,000 Usd",
+      "deadline": "2026-08-14T21:00:00.000Z",
+      "teamCount": 10,
+      "userHasEntered": true,
+      "mergerDeadline": "2026-08-14T21:00:00.000Z",
+      "enabledDate": "2026-07-20T14:45:59.580Z",
+      "maxDailySubmissions": 5,
+      "maxTeamSize": 10,
+      "dateCreated": "2026-07-20T14:24:25.284Z"
+    }
+  ]
+}
