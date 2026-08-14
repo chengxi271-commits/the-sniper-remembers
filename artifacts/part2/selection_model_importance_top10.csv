@@ -1,0 +1,11 @@
+feature,mean_normalized_gain,models_with_gain,total_splits,display_name
+target_selection_share,0.2838552833546084,4,619,Target selection share
+creator_target_rate,0.1382858947210327,4,558,Creator target-buy rate
+create_user_target_rate,0.0584436667920854,4,163,Create-user target-buy rate
+create_user_deployment_recency_density,0.0432587010683215,4,1504,Create-user deployment density
+seconds_since_target_close,0.0268365361890669,4,1460,Seconds since target close
+fee_payer_deployment_recency_density,0.0229207482320344,4,544,Fee-payer deployment density
+inner_instruction_count,0.0211809665334816,4,1244,Inner instruction count
+deployer_launches_1h,0.0209930684274888,4,1424,Deployer launches (1 h)
+seconds_since_deployer_launch,0.0206437563415488,4,2796,Seconds since deployer launch
+creator_balance_delta_sol,0.0140902736158344,4,741,Creator balance delta

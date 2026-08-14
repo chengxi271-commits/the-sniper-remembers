@@ -170,10 +170,15 @@ def make_bins(values: pd.Series, maximum_bins: int = 5) -> pd.Series:
     return result
 
 
-def weighted_bin_tables(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
+def weighted_bin_tables(
+    frame: pd.DataFrame, model_features: list[str]
+) -> tuple[pd.DataFrame, list[dict]]:
     tables = []
     summaries = []
-    for feature in EXPLANATION_FEATURES:
+    selected_explanation_features = [
+        feature for feature in EXPLANATION_FEATURES if feature in model_features
+    ]
+    for feature in selected_explanation_features:
         bins = make_bins(frame[feature])
         work = pd.DataFrame(
             {
@@ -246,8 +251,17 @@ def main() -> None:
     )
     parser.add_argument(
         "--selected-candidate",
-        default="outcome_hgb_stable",
-        help="Candidate frozen by the prior complete-May selection run.",
+        default=None,
+        help=(
+            "Explicit candidate override. By default, read the candidate frozen "
+            "by the preceding complete-May selection run from --metrics."
+        ),
+    )
+    parser.add_argument(
+        "--metrics",
+        type=pathlib.Path,
+        default=pathlib.Path("artifacts/models/memory_baseline/metrics.json"),
+        help="Metrics written by train_memory_baseline.py in the same run.",
     )
     parser.add_argument(
         "--output-dir", type=pathlib.Path, default=pathlib.Path("artifacts/part2")
@@ -264,10 +278,18 @@ def main() -> None:
     args.output_dir.mkdir(parents=True, exist_ok=True)
     args.report.parent.mkdir(parents=True, exist_ok=True)
 
-    selected_name = args.selected_candidate
+    if args.selected_candidate is None:
+        metrics = json.loads(args.metrics.read_text(encoding="utf-8"))
+        selected_name = metrics.get("selected_candidate")
+        if not isinstance(selected_name, str):
+            raise RuntimeError(
+                f"Missing selected_candidate in memory metrics: {args.metrics}"
+            )
+    else:
+        selected_name = args.selected_candidate
     selected_config = next(row for row in CANDIDATES if row["name"] == selected_name)
-    model_features = selected_config["features"]
-    if not set(model_features).issubset(ALL_FEATURES):
+    expected_features = selected_config["features"]
+    if not set(expected_features).issubset(ALL_FEATURES):
         raise RuntimeError("selected model has unknown feature columns")
 
     con = duckdb.connect()
@@ -278,10 +300,23 @@ def main() -> None:
         args.negative_buckets,
     )
     model = joblib.load(args.model)
+    fitted_features = getattr(model, "feature_names_in_", None)
+    if fitted_features is None:
+        raise RuntimeError("Memory model does not expose fitted feature_names_in_")
+    fitted_features = [str(feature) for feature in fitted_features]
+    if fitted_features != expected_features:
+        raise RuntimeError(
+            "Frozen memory candidate and model feature contract disagree: "
+            f"candidate={selected_name}, expected={expected_features}, "
+            f"fitted={fitted_features}"
+        )
+    # The fitted model is the authoritative inference contract after the
+    # candidate identity and its ordered feature list have been verified.
+    model_features = fitted_features
     baseline, importance = permutation_importance(
         model, frame, model_features, args.seed
     )
-    bin_table, empirical_rules = weighted_bin_tables(frame)
+    bin_table, empirical_rules = weighted_bin_tables(frame, model_features)
 
     importance.to_csv(args.output_dir / "permutation_importance_may.csv", index=False)
     bin_table.to_csv(args.output_dir / "feature_buy_rate_bins_may.csv", index=False)
@@ -293,6 +328,7 @@ def main() -> None:
             "period": [MAY_START, JUNE_START],
             "june_rows_read": 0,
             "selected_model": selected_name,
+            "model_features": model_features,
             "model_fit_period": "March-April; selected by complete-May PR-AUC",
             "permutation_seed": args.seed,
             **sample_report,

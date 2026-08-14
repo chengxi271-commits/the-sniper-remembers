@@ -1,0 +1,11 @@
+rank,feature,display_name,gain,gain_share
+1,creator_target_rate,Creator target-buy rate,793919.1693315506,0.3315871413525045
+2,target_selection_share,Target selection share,155511.68374490738,0.0649507867448331
+3,seconds_since_target_close,Seconds since target close,115753.04984426498,0.0483452527453268
+4,seconds_since_creator_target_buy,Seconds since creator target buy,114433.26627492905,0.0477940338330432
+5,seconds_since_target_buy,Seconds since target buy,100679.70330619812,0.0420497404535888
+6,target_recency_per_buy,Target recency per prior buy,79883.84912919998,0.0333641738305531
+7,seconds_since_deployer_launch,Seconds since deployer launch,73653.15124988556,0.0307618694924773
+8,deployer_launches_24h,Deployer launches (24 h),71038.4979519844,0.0296698371469063
+9,deployer_launches_7d,Deployer launches (7 d),46294.73601198197,0.0193353930310143
+10,seconds_since_create_user_target_buy,Seconds since create-user target buy,46117.75720214844,0.0192614763151828

@@ -1,0 +1,5 @@
+selector,display_name,membership_rule,selected,true_positives_overlap,false_positives,missed_target_tokens,precision,recall,f1
+target_bot_reference,Target bot selected set,label = 1,4195,4195,0,0,1.0,1.0,1.0
+replica_online_may_threshold,Replica online selection (fixed May threshold),selected_online_threshold = true (May-fitted threshold),4531,1542,2989,2653,0.3403222246744648,0.367580452920143,0.3534265413706166
+replica_top4195_budget_matched,"Replica top 4,195 (full-month diagnostic)",full-month rank <= 4195 (diagnostic),4195,1448,2747,2747,0.34517282479141836,0.34517282479141836,0.34517282479141836
+replica_top5077_budget_matched,"Replica top 5,077 (full-month diagnostic)",full-month rank <= 5077 (diagnostic),5077,1664,3413,2531,0.3277526098089423,0.3966626936829559,0.35893011216566006

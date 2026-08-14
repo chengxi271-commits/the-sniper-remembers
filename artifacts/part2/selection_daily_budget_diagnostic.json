@@ -1,0 +1,64 @@
+{
+  "status": "post_freeze_descriptive_diagnostic_only",
+  "used_for_model_selection_or_tuning": false,
+  "post_decision_features_introduced": false,
+  "period": "2026-06-01T00:00:00Z/2026-07-01T00:00:00Z",
+  "rows": 852083,
+  "positives": 4195,
+  "days": 30,
+  "budgets_evaluated_in_full": [
+    10,
+    50,
+    100
+  ],
+  "ranking": "within UTC day: score descending, token address ascending",
+  "base_model_artifact": "selection_model_base",
+  "candidate_model_artifact": "selection_model",
+  "results": [
+    {
+      "budget_per_utc_day": 10,
+      "base_selected": 300,
+      "base_true_positives": 135,
+      "base_precision": 0.45,
+      "base_days_with_hit": 30,
+      "candidate_selected": 300,
+      "candidate_true_positives": 136,
+      "candidate_precision": 0.4533333333333333,
+      "candidate_days_with_hit": 30,
+      "days_evaluated": 30,
+      "true_positive_delta": 1,
+      "precision_delta": 0.0033333333333332993,
+      "days_with_hit_delta": 0
+    },
+    {
+      "budget_per_utc_day": 50,
+      "base_selected": 1500,
+      "base_true_positives": 584,
+      "base_precision": 0.3893333333333333,
+      "base_days_with_hit": 30,
+      "candidate_selected": 1500,
+      "candidate_true_positives": 589,
+      "candidate_precision": 0.39266666666666666,
+      "candidate_days_with_hit": 30,
+      "days_evaluated": 30,
+      "true_positive_delta": 5,
+      "precision_delta": 0.003333333333333355,
+      "days_with_hit_delta": 0
+    },
+    {
+      "budget_per_utc_day": 100,
+      "base_selected": 3000,
+      "base_true_positives": 1077,
+      "base_precision": 0.359,
+      "base_days_with_hit": 30,
+      "candidate_selected": 3000,
+      "candidate_true_positives": 1087,
+      "candidate_precision": 0.36233333333333334,
+      "candidate_days_with_hit": 30,
+      "days_evaluated": 30,
+      "true_positive_delta": 10,
+      "precision_delta": 0.003333333333333355,
+      "days_with_hit_delta": 0
+    }
+  ]
+}

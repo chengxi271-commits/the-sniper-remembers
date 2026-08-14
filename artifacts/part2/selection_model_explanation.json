@@ -1,0 +1,160 @@
+{
+  "sample": {
+    "rule": "all May positives plus the same deterministic 5% negative sample used by the first classifier",
+    "rows": 49327,
+    "positives": 5077,
+    "negative_weight": 20.0,
+    "represented_rows": 890077.0
+  },
+  "shap_target": "mean classifier logit across the three frozen classifiers",
+  "attribution_boundary": "This SHAP table explains the base three-classifier branch only. It does not attribute the six-hour ranker or the final known-deployer specialist; specialist split-gain evidence is reported separately.",
+  "top_10": [
+    {
+      "feature": "inner_instruction_count",
+      "mean_abs_shap": 0.8118852922202858,
+      "mean_shap": -0.11061541799634296,
+      "positive_share": 0.7254990298592144,
+      "low_value_mean_shap": 0.5053121534299914,
+      "high_value_mean_shap": -1.6666780421785226,
+      "high_minus_low_shap": -2.171990195608514,
+      "direction": "higher values lower the score"
+    },
+    {
+      "feature": "log_count",
+      "mean_abs_shap": 0.6126793867643384,
+      "mean_shap": -0.07765236317715628,
+      "positive_share": 0.7235351548236838,
+      "low_value_mean_shap": 0.33220122506457117,
+      "high_value_mean_shap": -1.249953355784052,
+      "high_minus_low_shap": -1.5821545808486233,
+      "direction": "higher values lower the score"
+    },
+    {
+      "feature": "deployer_launches_1h",
+      "mean_abs_shap": 0.45402782060701524,
+      "mean_shap": -0.0136373483994733,
+      "positive_share": 0.5238355782701946,
+      "low_value_mean_shap": 0.455888209171362,
+      "high_value_mean_shap": -0.6288394586743951,
+      "high_minus_low_shap": -1.0847276678457571,
+      "direction": "higher values lower the score"
+    },
+    {
+      "feature": "static_account_count",
+      "mean_abs_shap": 0.3603276025018342,
+      "mean_shap": 0.025133871226326997,
+      "positive_share": 0.8270318185954698,
+      "low_value_mean_shap": -0.5705502972791344,
+      "high_value_mean_shap": 0.2840877172987064,
+      "high_minus_low_shap": 0.8546380145778408,
+      "direction": "higher values raise the score"
+    },
+    {
+      "feature": "deployer_launches_24h",
+      "mean_abs_shap": 0.20953390261697638,
+      "mean_shap": -0.0069656300941875,
+      "positive_share": 0.4274225713056286,
+      "low_value_mean_shap": 0.26100168280204217,
+      "high_value_mean_shap": -0.22248249905842823,
+      "high_minus_low_shap": -0.4834841818604704,
+      "direction": "higher values lower the score"
+    },
+    {
+      "feature": "compute_units",
+      "mean_abs_shap": 0.1939402247498388,
+      "mean_shap": -0.04100421170463213,
+      "positive_share": 0.6630864520710006,
+      "low_value_mean_shap": 0.13818455650648714,
+      "high_value_mean_shap": -0.38837452368482805,
+      "high_minus_low_shap": -0.5265590801913151,
+      "direction": "higher values lower the score"
+    },
+    {
+      "feature": "target_selection_share",
+      "mean_abs_shap": 0.17805698605077797,
+      "mean_shap": -0.06179074251641004,
+      "positive_share": 0.06895246141625949,
+      "low_value_mean_shap": -0.12997973589478615,
+      "high_value_mean_shap": 0.38432225195231645,
+      "high_minus_low_shap": 0.5143019878471026,
+      "direction": "higher values raise the score"
+    },
+    {
+      "feature": "creator_target_rate",
+      "mean_abs_shap": 0.17480264250216124,
+      "mean_shap": -0.05791795366003085,
+      "positive_share": 0.07789887841164304,
+      "low_value_mean_shap": -0.12729296761251468,
+      "high_value_mean_shap": 0.39639884910770634,
+      "high_minus_low_shap": 0.523691816720221,
+      "direction": "higher values raise the score"
+    },
+    {
+      "feature": "deployer_launches_7d",
+      "mean_abs_shap": 0.17468406074419782,
+      "mean_shap": -0.016063333588973213,
+      "positive_share": 0.3942490368810788,
+      "low_value_mean_shap": 0.22383085726956503,
+      "high_value_mean_shap": -0.19636063390269937,
+      "high_minus_low_shap": -0.4201914911722644,
+      "direction": "higher values lower the score"
+    },
+    {
+      "feature": "seconds_since_deployer_launch",
+      "mean_abs_shap": 0.1648613609762474,
+      "mean_shap": -0.06572802623857499,
+      "positive_share": 0.41802113749709296,
+      "low_value_mean_shap": -0.3414854555833739,
+      "high_value_mean_shap": 0.1780940155860979,
+      "high_minus_low_shap": 0.5195794711694718,
+      "direction": "higher values raise the score"
+    }
+  ],
+  "surrogate": {
+    "role": "readable approximation of the frozen classifier score; not used for prediction",
+    "features": [
+      "inner_instruction_count",
+      "log_count",
+      "deployer_launches_1h",
+      "static_account_count",
+      "deployer_launches_24h",
+      "compute_units",
+      "target_selection_share",
+      "creator_target_rate"
+    ],
+    "weighted_r2": 0.7646290793119217,
+    "weighted_mae": 1.1047077222923907,
+    "plain_rules": [
+      "inner_instruction_count > 32.5 and static_account_count <= 17.5 and deployer_launches_1h > 2.5 -> approximate score -10.1281",
+      "inner_instruction_count > 32.5 and static_account_count > 17.5 and deployer_launches_24h > 3.5 -> approximate score -9.0283",
+      "inner_instruction_count <= 32.5 and static_account_count > 11.5 and deployer_launches_1h > 4.5 -> approximate score -5.1412",
+      "inner_instruction_count <= 32.5 and static_account_count > 11.5 and deployer_launches_1h <= 4.5 -> approximate score -2.7160"
+    ],
+    "tree_text": [
+      "|--- inner_instruction_count <= 32.5000",
+      "|   |--- static_account_count <= 11.5000",
+      "|   |   |--- compute_units <= 107347.5000",
+      "|   |   |   |--- value: [-8.3028]",
+      "|   |   |--- compute_units >  107347.5000",
+      "|   |   |   |--- value: [-8.1578]",
+      "|   |--- static_account_count >  11.5000",
+      "|   |   |--- deployer_launches_1h <= 4.5000",
+      "|   |   |   |--- value: [-2.7160]",
+      "|   |   |--- deployer_launches_1h >  4.5000",
+      "|   |   |   |--- value: [-5.1412]",
+      "|--- inner_instruction_count >  32.5000",
+      "|   |--- static_account_count <= 17.5000",
+      "|   |   |--- deployer_launches_1h <= 2.5000",
+      "|   |   |   |--- value: [-9.0090]",
+      "|   |   |--- deployer_launches_1h >  2.5000",
+      "|   |   |   |--- value: [-10.1281]",
+      "|   |--- static_account_count >  17.5000",
+      "|   |   |--- deployer_launches_24h <= 3.5000",
+      "|   |   |   |--- value: [-7.1902]",
+      "|   |   |--- deployer_launches_24h >  3.5000",
+      "|   |   |   |--- value: [-9.0283]"
+    ]
+  },
+  "ranker_explanation": "The LambdaRank component is kept separate: six-hour groups, 25% of the base rank; its split/gain attribution is in feature_importance.csv.",
+  "specialist_explanation": "The final known-deployer specialist is also kept separate. Its split-gain table is specialist-only and does not establish direction or causality."
+}

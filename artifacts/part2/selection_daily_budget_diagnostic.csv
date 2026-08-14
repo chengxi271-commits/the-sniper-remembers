@@ -1,0 +1,4 @@
+budget_per_utc_day,base_selected,base_true_positives,base_precision,base_days_with_hit,candidate_selected,candidate_true_positives,candidate_precision,candidate_days_with_hit,days_evaluated,true_positive_delta,precision_delta,days_with_hit_delta
+10,300,135,0.45,30,300,136,0.4533333333333333,30,30,1,0.0033333333333332993,0
+50,1500,584,0.3893333333333333,30,1500,589,0.39266666666666666,30,30,5,0.003333333333333355,0
+100,3000,1077,0.359,30,3000,1087,0.36233333333333334,30,30,10,0.003333333333333355,0

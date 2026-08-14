@@ -36,10 +36,13 @@ import duckdb
 # The desktop sandbox may not permit writing the user's default matplotlib
 # cache.  A temp-local cache keeps reruns quiet without creating repo clutter.
 os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "solana_part3_mpl"))
-import matplotlib
+try:
+    import matplotlib
 
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+except ModuleNotFoundError:  # Metrics can still run in a minimal local runtime.
+    plt = None
 import numpy as np
 import pandas as pd
 import pyarrow as pa

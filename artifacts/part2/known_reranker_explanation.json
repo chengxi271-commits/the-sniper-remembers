@@ -1,0 +1,274 @@
+{
+  "scope": "The final 25% specialist reranks known-deployer rows only; unseen-deployer scores are unchanged.",
+  "attribution_boundary": "specialist_feature_importance is LightGBM split-gain share for the known-deployer specialist only; it is not SHAP, direction, or causality. The existing base-model SHAP chart must not be relabeled as an explanation of the entire final reranked score.",
+  "model_result": {
+    "may_pr_auc": 0.38925886254089914,
+    "may_gain_vs_base": 0.0032589673857835733,
+    "june_pr_auc": 0.2387531280582909,
+    "june_gain_vs_base": 0.0027498267572678148,
+    "june_known_pr_auc": 0.3194839249207286,
+    "june_unseen_pr_auc": 0.045418449051107604
+  },
+  "top_specialist_features": [
+    {
+      "rank": 1,
+      "feature": "creator_target_rate",
+      "display_name": "Creator target-buy rate",
+      "gain_share": 0.3315871413525045
+    },
+    {
+      "rank": 2,
+      "feature": "target_selection_share",
+      "display_name": "Target selection share",
+      "gain_share": 0.0649507867448331
+    },
+    {
+      "rank": 3,
+      "feature": "seconds_since_target_close",
+      "display_name": "Seconds since target close",
+      "gain_share": 0.0483452527453268
+    },
+    {
+      "rank": 4,
+      "feature": "seconds_since_creator_target_buy",
+      "display_name": "Seconds since creator target buy",
+      "gain_share": 0.0477940338330432
+    },
+    {
+      "rank": 5,
+      "feature": "seconds_since_target_buy",
+      "display_name": "Seconds since target buy",
+      "gain_share": 0.0420497404535888
+    },
+    {
+      "rank": 6,
+      "feature": "target_recency_per_buy",
+      "display_name": "Target recency per prior buy",
+      "gain_share": 0.0333641738305531
+    },
+    {
+      "rank": 7,
+      "feature": "seconds_since_deployer_launch",
+      "display_name": "Seconds since deployer launch",
+      "gain_share": 0.0307618694924773
+    },
+    {
+      "rank": 8,
+      "feature": "deployer_launches_24h",
+      "display_name": "Deployer launches (24 h)",
+      "gain_share": 0.0296698371469063
+    },
+    {
+      "rank": 9,
+      "feature": "deployer_launches_7d",
+      "display_name": "Deployer launches (7 d)",
+      "gain_share": 0.0193353930310143
+    },
+    {
+      "rank": 10,
+      "feature": "seconds_since_create_user_target_buy",
+      "display_name": "Seconds since create-user target buy",
+      "gain_share": 0.0192614763151828
+    }
+  ],
+  "score_shift": [
+    {
+      "period": "may",
+      "segment": "unseen_deployer",
+      "rows": 768795,
+      "changed_rows": 0,
+      "mean_score_delta": 0.0,
+      "median_score_delta": 0.0,
+      "p05_score_delta": 0.0,
+      "p25_score_delta": 0.0,
+      "p75_score_delta": 0.0,
+      "p95_score_delta": 0.0,
+      "mean_absolute_score_delta": 0.0,
+      "p95_absolute_score_delta": 0.0,
+      "maximum_absolute_score_delta": 0.0
+    },
+    {
+      "period": "may",
+      "segment": "known_deployer",
+      "rows": 122051,
+      "changed_rows": 122018,
+      "mean_score_delta": 7.451759524894743e-18,
+      "median_score_delta": -0.006512547574823224,
+      "p05_score_delta": -0.4072320590574545,
+      "p25_score_delta": -0.15436582942799726,
+      "p75_score_delta": 0.13711834370157439,
+      "p95_score_delta": 0.36630852772021605,
+      "mean_absolute_score_delta": 0.22612470167750506,
+      "p95_absolute_score_delta": 0.5484671131876309,
+      "maximum_absolute_score_delta": 5.054408475911144
+    },
+    {
+      "period": "june",
+      "segment": "unseen_deployer",
+      "rows": 743374,
+      "changed_rows": 0,
+      "mean_score_delta": 0.0,
+      "median_score_delta": 0.0,
+      "p05_score_delta": 0.0,
+      "p25_score_delta": 0.0,
+      "p75_score_delta": 0.0,
+      "p95_score_delta": 0.0,
+      "mean_absolute_score_delta": 0.0,
+      "p95_absolute_score_delta": 0.0,
+      "maximum_absolute_score_delta": 0.0
+    },
+    {
+      "period": "june",
+      "segment": "known_deployer",
+      "rows": 108709,
+      "changed_rows": 108709,
+      "mean_score_delta": -0.006743061556756067,
+      "median_score_delta": -0.025472842119719452,
+      "p05_score_delta": -0.3798918955477276,
+      "p25_score_delta": -0.15181690025556105,
+      "p75_score_delta": 0.10128232265890691,
+      "p95_score_delta": 0.3733581438277147,
+      "mean_absolute_score_delta": 0.20881238942240668,
+      "p95_absolute_score_delta": 0.5908936159118308,
+      "maximum_absolute_score_delta": 4.538378782566809
+    }
+  ],
+  "cohort_change": [
+    {
+      "period": "may",
+      "rule": "fixed_may_threshold",
+      "base_selected": 5077,
+      "final_selected": 5077,
+      "retained": 4885,
+      "added": 192,
+      "dropped": 192,
+      "base_true_positives": 2323,
+      "final_true_positives": 2348,
+      "added_true_positives": 83,
+      "dropped_true_positives": 58,
+      "true_positive_delta": 25,
+      "final_precision": 0.4624778412448296,
+      "final_recall": 0.4624778412448296,
+      "final_f1": 0.4624778412448296
+    },
+    {
+      "period": "may",
+      "rule": "top_4195_diagnostic",
+      "base_selected": 4195,
+      "final_selected": 4195,
+      "retained": 4007,
+      "added": 188,
+      "dropped": 188,
+      "base_true_positives": 1996,
+      "final_true_positives": 2006,
+      "added_true_positives": 80,
+      "dropped_true_positives": 70,
+      "true_positive_delta": 10,
+      "final_precision": 0.47818831942789036,
+      "final_recall": 0.39511522552688594,
+      "final_f1": 0.43270060396893867
+    },
+    {
+      "period": "may",
+      "rule": "top_5077_diagnostic",
+      "base_selected": 5077,
+      "final_selected": 5077,
+      "retained": 4885,
+      "added": 192,
+      "dropped": 192,
+      "base_true_positives": 2323,
+      "final_true_positives": 2348,
+      "added_true_positives": 83,
+      "dropped_true_positives": 58,
+      "true_positive_delta": 25,
+      "final_precision": 0.4624778412448296,
+      "final_recall": 0.4624778412448296,
+      "final_f1": 0.4624778412448296
+    },
+    {
+      "period": "may",
+      "rule": "top_7330_diagnostic",
+      "base_selected": 7330,
+      "final_selected": 7330,
+      "retained": 7143,
+      "added": 187,
+      "dropped": 187,
+      "base_true_positives": 3056,
+      "final_true_positives": 3060,
+      "added_true_positives": 51,
+      "dropped_true_positives": 47,
+      "true_positive_delta": 4,
+      "final_precision": 0.417462482946794,
+      "final_recall": 0.6027181406342328,
+      "final_f1": 0.49326992826630134
+    },
+    {
+      "period": "june",
+      "rule": "fixed_may_threshold",
+      "base_selected": 4589,
+      "final_selected": 4531,
+      "retained": 4407,
+      "added": 124,
+      "dropped": 182,
+      "base_true_positives": 1534,
+      "final_true_positives": 1542,
+      "added_true_positives": 40,
+      "dropped_true_positives": 32,
+      "true_positive_delta": 8,
+      "final_precision": 0.3403222246744648,
+      "final_recall": 0.367580452920143,
+      "final_f1": 0.3534265413706166
+    },
+    {
+      "period": "june",
+      "rule": "top_4195_diagnostic",
+      "base_selected": 4195,
+      "final_selected": 4195,
+      "retained": 4034,
+      "added": 161,
+      "dropped": 161,
+      "base_true_positives": 1420,
+      "final_true_positives": 1448,
+      "added_true_positives": 59,
+      "dropped_true_positives": 31,
+      "true_positive_delta": 28,
+      "final_precision": 0.34517282479141836,
+      "final_recall": 0.34517282479141836,
+      "final_f1": 0.34517282479141836
+    },
+    {
+      "period": "june",
+      "rule": "top_5077_diagnostic",
+      "base_selected": 5077,
+      "final_selected": 5077,
+      "retained": 4913,
+      "added": 164,
+      "dropped": 164,
+      "base_true_positives": 1645,
+      "final_true_positives": 1664,
+      "added_true_positives": 45,
+      "dropped_true_positives": 26,
+      "true_positive_delta": 19,
+      "final_precision": 0.3277526098089423,
+      "final_recall": 0.3966626936829559,
+      "final_f1": 0.35893011216566006
+    },
+    {
+      "period": "june",
+      "rule": "top_7330_diagnostic",
+      "base_selected": 7330,
+      "final_selected": 7330,
+      "retained": 7178,
+      "added": 152,
+      "dropped": 152,
+      "base_true_positives": 2029,
+      "final_true_positives": 2045,
+      "added_true_positives": 30,
+      "dropped_true_positives": 14,
+      "true_positive_delta": 16,
+      "final_precision": 0.2789904502046385,
+      "final_recall": 0.48748510131108463,
+      "final_f1": 0.35488069414316703
+    }
+  ]
+}
